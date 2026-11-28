@@ -54,7 +54,7 @@ DNS for gtez.com is managed through Cloudflare; SSL is handled by GitHub Pages.
 
 ## Local development
 
-Ruby version is pinned in `.ruby-version` (3.3.0) and shared with CI. Requires
+Ruby version is pinned in `.ruby-version` (3.3.14) and shared with CI. Requires
 `bundle install` first — without it every command fails with
 `Could not find gem 'github-pages'`.
 
