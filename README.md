@@ -162,7 +162,7 @@ git push
 
 ### First Time Setup
 
-1. Install Ruby. The version is pinned in `.ruby-version` (currently 3.3.0), so
+1. Install Ruby. The version is pinned in `.ruby-version` (currently 3.3.14), so
    rbenv is the easiest route:
    - **Mac:** `brew install rbenv` then `rbenv install` (reads `.ruby-version`)
    - **Linux:** install rbenv, then `rbenv install`
