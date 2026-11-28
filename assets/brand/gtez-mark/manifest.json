@@ -1,0 +1,145 @@
+{
+  "name": "GTez mark",
+  "description": "Brush-ink GT with a red EZ seal stamp: the mark for GTez (Jesse Houston).",
+  "homepage": "https://gtez.com",
+  "base_url": "https://gtez.com/assets/brand/gtez-mark/",
+  "preferred": {
+    "vector": "https://gtez.com/assets/brand/gtez-mark/gtez-mark.svg",
+    "square_vector": "https://gtez.com/assets/brand/gtez-mark/gtez-mark-square.svg",
+    "raster": "https://gtez.com/assets/brand/gtez-mark/png/gtez-mark-transparent-4k.png",
+    "square_raster": "https://gtez.com/assets/brand/gtez-mark/png/gtez-mark-square-transparent-2048.png",
+    "icon": "https://gtez.com/assets/brand/gtez-mark/png/gtez-mark-64.png"
+  },
+  "colors": {
+    "ink": "#121010",
+    "seal": "#961c12",
+    "paper": "#f4f0e6"
+  },
+  "files": [
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/gtez-mark.svg",
+      "role": "primary",
+      "type": "image/svg+xml",
+      "bytes": 508786,
+      "format": "vector"
+    },
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/gtez-mark-square.svg",
+      "role": "square",
+      "type": "image/svg+xml",
+      "bytes": 508790,
+      "format": "vector"
+    },
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/gtez-gt.svg",
+      "role": "glyph-only",
+      "type": "image/svg+xml",
+      "bytes": 406850,
+      "format": "vector"
+    },
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/gtez-seal-worn.svg",
+      "role": "seal",
+      "type": "image/svg+xml",
+      "bytes": 102037,
+      "format": "vector"
+    },
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/ez-seal.svg",
+      "role": "seal-simple",
+      "type": "image/svg+xml",
+      "bytes": 590,
+      "format": "vector"
+    },
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/png/gtez-mark-transparent-4k.png",
+      "role": "primary",
+      "type": "image/png",
+      "bytes": 1253461,
+      "width": 3584,
+      "height": 4800,
+      "transparent": true,
+      "format": "lossless"
+    },
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/png/gtez-mark-flat-4k.png",
+      "role": "primary-on-paper-flat",
+      "type": "image/png",
+      "bytes": 1848751,
+      "width": 3584,
+      "height": 4800,
+      "transparent": false,
+      "format": "lossless"
+    },
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/png/gtez-mark-paper-4k.png",
+      "role": "primary-on-paper-photo",
+      "type": "image/png",
+      "bytes": 18723933,
+      "width": 3584,
+      "height": 4800,
+      "transparent": false,
+      "format": "lossless"
+    },
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/png/gtez-mark-paper-4k.jpg",
+      "role": "primary-on-paper-photo",
+      "type": "image/jpeg",
+      "bytes": 2720807,
+      "width": 3584,
+      "height": 4800,
+      "transparent": false,
+      "format": "lossy"
+    },
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/png/gtez-mark-square-transparent-2048.png",
+      "role": "square",
+      "type": "image/png",
+      "bytes": 698722,
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "format": "lossless"
+    },
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/png/gtez-mark-square-flat-2048.png",
+      "role": "square-on-paper-flat",
+      "type": "image/png",
+      "bytes": 773380,
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "format": "lossless"
+    },
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/png/gtez-mark-square-512.png",
+      "role": "square-on-paper-flat",
+      "type": "image/png",
+      "bytes": 78033,
+      "width": 512,
+      "height": 512,
+      "transparent": false,
+      "format": "lossless"
+    },
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/png/gtez-mark-64.png",
+      "role": "icon",
+      "type": "image/png",
+      "bytes": 3627,
+      "width": 64,
+      "height": 64,
+      "transparent": false,
+      "format": "lossless"
+    },
+    {
+      "url": "https://gtez.com/assets/brand/gtez-mark/png/ez-seal-1024.png",
+      "role": "seal",
+      "type": "image/png",
+      "bytes": 287513,
+      "width": 1024,
+      "height": 1024,
+      "transparent": true,
+      "format": "lossless"
+    }
+  ]
+}
