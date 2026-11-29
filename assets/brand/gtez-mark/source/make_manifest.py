@@ -18,6 +18,10 @@ ROLES = {
     "gtez-gt.svg": "glyph-only",
     "gtez-seal-worn.svg": "seal",
     "ez-seal.svg": "seal-simple",
+    "gtez-mark-dark.svg": "primary-dark",
+    "gtez-gt-paper.svg": "glyph-only-dark",
+    "gtez-seal-worn-dark.svg": "seal-dark",
+    "ez-seal-dark.svg": "seal-simple-dark",
     "png/gtez-mark-transparent-4k.png": "primary",
     "png/gtez-mark-flat-4k.png": "primary-on-paper-flat",
     "png/gtez-mark-paper-4k.png": "primary-on-paper-photo",
@@ -26,6 +30,7 @@ ROLES = {
     "png/gtez-mark-square-flat-2048.png": "square-on-paper-flat",
     "png/gtez-mark-square-512.png": "square-on-paper-flat",
     "png/gtez-mark-64.png": "icon",
+    "png/gtez-mark-square-dark-2048.png": "square-dark",
     "png/ez-seal-1024.png": "seal",
 }
 TYPES = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg"}

@@ -1,7 +1,7 @@
 # Site settings
 title: Getting Shit Done
 email: website@gtez.org
-description: Jesse Houston's personal website and blog - Gaming industry leader, co-founder of Critical Path Games and Phoenix Labs, former BioWare and Riot Games executive.
+description: Jesse Houston's personal website - Gaming industry leader, co-founder of Critical Path Games and Phoenix Labs, former BioWare and Riot Games executive.
 baseurl: ""
 url: "https://gtez.com"
 domain: "gtez.com"
@@ -10,19 +10,17 @@ domain: "gtez.com"
 author:
   name: Jesse Houston
   email: website@gtez.org
-  twitter: gtez
   linkedin: jessewhouston
 
 # SEO settings
-logo: /assets/images/jesse-houston.jpg
+logo: /assets/brand/gtez-mark/png/gtez-mark-square-transparent-2048.png
 social:
   name: Jesse Houston
   links:
-    - https://twitter.com/gtez
     - https://www.linkedin.com/in/jessewhouston
 
 # Default meta image for social sharing
-default_image: /assets/images/jesse-houston.jpg
+default_image: /assets/brand/gtez-mark/png/gtez-mark-square-transparent-2048.png
 
 # Language
 lang: en
@@ -39,6 +37,7 @@ plugins:
   - jekyll-sitemap
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-redirect-from
 
 # Collections
 collections:

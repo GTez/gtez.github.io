@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'en' }}">
+<html lang="{{ site.lang | default: 'en' }}" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,10 +33,24 @@
     <meta name="twitter:title" content="{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}">
     <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
     <meta name="twitter:image" content="{% if page.image %}{{ page.image | absolute_url }}{% else %}{{ site.default_image | absolute_url }}{% endif %}">
-    {% if site.author.twitter %}
-    <meta name="twitter:creator" content="@{{ site.author.twitter }}">
-    {% endif %}
 
+    <!-- Apply the saved theme before first paint (dark is the default) -->
+    <script>
+    (function () {
+        var t = 'dark';
+        try {
+            var s = localStorage.getItem('gtez-theme');
+            if (s === 'light' || s === 'dark') { t = s; }
+        } catch (e) {}
+        var r = document.documentElement;
+        r.setAttribute('data-theme', t);
+        r.className += ' js';
+    })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 
     <!-- JSON-LD Structured Data -->
@@ -77,7 +91,6 @@
         }
       ],
       "sameAs": [
-        "https://twitter.com/{{ site.author.twitter }}",
         "https://www.linkedin.com/in/{{ site.author.linkedin }}"
       ],
       "description": "Gaming industry leader, co-founder of Critical Path Games and Phoenix Labs, former BioWare and Riot Games executive with a track record of shipping successful titles including Mass Effect trilogy, League of Legends, and Dauntless."
@@ -118,29 +131,65 @@
     {% include analytics.html %}
 </head>
 <body class="{% if page.url == '/' %}page-home{% endif %}">
-    <header>
-        <nav>
-            <div class="container">
-                <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
-                <ul>
-                    <li><a href="{{ '/' | relative_url }}">Home</a></li>
-                    <li><a href="{{ '/about' | relative_url }}">About</a></li>
-                    <li><a href="{{ '/blog' | relative_url }}">Blog</a></li>
-                </ul>
+<div class="site">
+    <header class="site-header">
+        <div class="wrap{% if page.url == '/' %} wrap--wide{% endif %}">
+            {% if page.url == '/' %}
+            <span class="domain">gtez.com</span>
+            {% else %}
+            <a class="brand" href="{{ '/' | relative_url }}">
+                {% include mark.html %}
+                <span class="brand-name">Jesse Houston</span>
+            </a>
+            {% endif %}
+            <div class="header-tools">
+                <nav class="nav" aria-label="Primary">
+                    <a href="{{ '/story/' | relative_url }}"{% if page.url == '/story/' %} aria-current="page"{% endif %}>Story</a>
+                    <a href="{{ '/press/' | relative_url }}"{% if page.url == '/press/' %} aria-current="page"{% endif %}>Press</a>
+                </nav>
+                {% include theme-toggle.html %}
             </div>
-        </nav>
+        </div>
     </header>
 
     <main>
-        <div class="container">
-            {{ content }}
-        </div>
+        {{ content }}
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; {{ 'now' | date: "%Y" }} Jesse Houston. All rights reserved.</p>
+    <footer class="site-footer">
+        <div class="wrap{% if page.url == '/' %} wrap--wide{% endif %}">
+            {% if page.url == '/' %}
+            <span>Phoenix Labs &middot; Riot Games &middot; BioWare &middot; Ubisoft &middot; EA</span>
+            {% else %}
+            <span>&copy; {{ 'now' | date: "%Y" }} Jesse Houston &middot; Vancouver{% if page.footer_seal %}<img class="end-mark only-dark" src="{{ '/assets/brand/gtez-mark/gtez-seal-worn-dark.svg' | relative_url }}" alt="" aria-hidden="true" width="14" height="14"><img class="end-mark only-light" src="{{ '/assets/brand/gtez-mark/gtez-seal-worn.svg' | relative_url }}" alt="" aria-hidden="true" width="14" height="14">{% endif %}</span>
+            {% endif %}
+            <span class="footer-links">
+                <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+            </span>
         </div>
     </footer>
+</div>
+<script>
+(function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.theme-toggle');
+    function sync() {
+        var dark = root.getAttribute('data-theme') !== 'light';
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].textContent = dark ? 'Light' : 'Dark';
+            buttons[i].setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+        }
+    }
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener('click', function () {
+            var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('gtez-theme', next); } catch (e) {}
+            sync();
+        });
+    }
+    sync();
+})();
+</script>
 </body>
 </html>
