@@ -1,0 +1,18 @@
+{%- comment -%}
+  The GTez mark: brush GT with the EZ seal composited on it. The seal is positioned by CSS
+  (.mark .seal) and must never be used apart from the GT, except as a tiny end mark.
+  variant: auto (default, follows the site theme), dark, or light.
+  label: if set, the mark is exposed as an image with this label; otherwise it is decorative.
+{%- endcomment -%}
+{%- assign v = include.variant | default: 'auto' -%}
+{%- assign base = '/assets/brand/gtez-mark/' -%}
+<span class="mark{% if include.class %} {{ include.class }}{% endif %}"{% if include.label %} role="img" aria-label="{{ include.label }}"{% else %} aria-hidden="true"{% endif %}>
+  {%- if v != 'light' -%}
+  <img class="gt{% if v == 'auto' %} only-dark{% endif %}" src="{{ base | append: 'gtez-gt-paper.svg' | relative_url }}" alt="" width="3584" height="4800">
+  <img class="seal{% if v == 'auto' %} only-dark{% endif %}" src="{{ base | append: 'ez-seal-dark.svg' | relative_url }}" alt="" width="100" height="100">
+  {%- endif -%}
+  {%- if v != 'dark' -%}
+  <img class="gt{% if v == 'auto' %} only-light{% endif %}" src="{{ base | append: 'gtez-gt.svg' | relative_url }}" alt="" width="3584" height="4800">
+  <img class="seal{% if v == 'auto' %} only-light{% endif %}" src="{{ base | append: 'ez-seal.svg' | relative_url }}" alt="" width="100" height="100">
+  {%- endif -%}
+</span>

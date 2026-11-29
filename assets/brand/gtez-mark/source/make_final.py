@@ -21,6 +21,9 @@ rng = np.random.default_rng(7)
 SEAL_RED = (150, 28, 18)
 FLAT_PAPER = (244, 240, 230)
 INK = (20, 18, 18)
+DARK_BG = (31, 30, 29)      # #1f1e1d
+DARK_RED = (232, 83, 74)    # cinnabar #e8534a
+PAPER_INK = (244, 240, 230) # #f4f0e6
 
 # ---- seal geometry, in a 0..100 unit square --------------------------------
 # White (carved) shapes. Letters touch the frame, as on a real seal.
@@ -109,8 +112,8 @@ def ink_alpha(rgb):
 def main():
     gt = Image.open(os.path.join(HERE, "gt-brush-4k.png")).convert("RGB")
     W, H = gt.size                                   # 3584 x 4800
-    k = W / 896                                      # seal placement measured on 896-wide option 4
-    x0, y0, size = int(553 * k), int(781 * k), int(178 * k)
+    # Seal placement as fractions of the 3:4 GT canvas (moved closer and smaller, 2026-11-28)
+    x0, y0, size = int(0.54 * W), int(0.62 * H), int(0.15 * W)
 
     mask = seal_mask(size)
     with open(os.path.join(ROOT, "ez-seal.svg"), "w") as f:
@@ -156,6 +159,15 @@ def main():
         if name == "flat":
             sq.resize((512, 512), Image.LANCZOS).convert("RGB").save(os.path.join(OUT, "gtez-mark-square-512.png"))
             sq.resize((64, 64), Image.LANCZOS).convert("RGB").save(os.path.join(OUT, "gtez-mark-64.png"))
+
+        if name == "transparent":
+            # dark-mode square: paper-coloured GT, cinnabar seal, on the site's charcoal
+            dark = Image.new("RGBA", sq.size, DARK_BG + (255,))
+            g = np.asarray(sq).copy()
+            seal_px = np.all(np.abs(g[..., :3].astype(int) - SEAL_RED) < 40, axis=-1)
+            g[..., :3] = np.where(seal_px[..., None], DARK_RED, PAPER_INK)
+            dark.alpha_composite(Image.fromarray(g, "RGBA"))
+            dark.resize((2048, 2048), Image.LANCZOS).convert("RGB").save(os.path.join(OUT, "gtez-mark-square-dark-2048.png"))
 
     # 5) seal alone, high-res
     Image.fromarray(seal_rgba, "RGBA").resize((1024, 1024), Image.LANCZOS).save(os.path.join(OUT, "ez-seal-1024.png"))

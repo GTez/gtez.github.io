@@ -34,6 +34,9 @@ file for each use and the colours. Regenerate it with
 | `gtez-gt.svg` | The brush GT alone |
 | `gtez-seal-worn.svg` | The seal alone, with stamp wear |
 | `ez-seal.svg` | The seal as clean geometry, best at very small sizes |
+| `gtez-mark-dark.svg` | Full mark for dark backgrounds: paper-coloured GT, cinnabar seal |
+| `gtez-gt-paper.svg` | The brush GT alone, paper-coloured, for dark backgrounds |
+| `gtez-seal-worn-dark.svg` / `ez-seal-dark.svg` | The seals in cinnabar, for dark backgrounds |
 
 The SVGs are traced, so ink is solid (no soft edges). Each colour is set once on
 a `<g fill>`: change it there to recolour (for example white ink on dark).
@@ -47,6 +50,7 @@ a `<g fill>`: change it there to recolour (for example white ink on dark).
 | `gtez-mark-transparent-4k.png` | Transparent background, 3584×4800 |
 | `gtez-mark-square-flat-2048.png` / `-transparent-2048.png` | Square avatar |
 | `gtez-mark-square-512.png` | Small square |
+| `gtez-mark-square-dark-2048.png` | Square avatar for dark mode, on charcoal `#1f1e1d` |
 | `gtez-mark-64.png` | Icon size |
 | `ez-seal-1024.png` | Seal alone, transparent |
 
@@ -57,6 +61,10 @@ a `<g fill>`: change it there to recolour (for example white ink on dark).
 | Ink | `#121010` |
 | Seal red | `#961c12` |
 | Paper | `#f4f0e6` |
+| Seal red, dark mode (cinnabar) | `#e8534a` |
+| Dark background | `#1f1e1d` |
+
+The seal sits on the GT's 3:4 canvas at 54% from the left, 62% from the top, 15% of the width.
 
 ## Rebuilding
 
