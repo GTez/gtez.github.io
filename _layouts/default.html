@@ -158,11 +158,9 @@
 
     <footer class="site-footer">
         <div class="wrap{% if page.url == '/' %} wrap--wide{% endif %}">
-            {% if page.url == '/' %}
-            <span>Phoenix Labs &middot; Riot Games &middot; BioWare &middot; Ubisoft &middot; EA</span>
-            {% else %}
+            {% unless page.url == '/' %}
             <span>&copy; {{ 'now' | date: "%Y" }} Jesse Houston &middot; Vancouver{% if page.footer_seal %}<img class="end-mark only-dark" src="{{ '/assets/brand/gtez-mark/gtez-seal-worn-dark.svg' | relative_url }}" alt="" aria-hidden="true" width="14" height="14"><img class="end-mark only-light" src="{{ '/assets/brand/gtez-mark/gtez-seal-worn.svg' | relative_url }}" alt="" aria-hidden="true" width="14" height="14">{% endif %}</span>
-            {% endif %}
+            {% endunless %}
             <span class="footer-links">
                 <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
             </span>
