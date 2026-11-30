@@ -53,4 +53,8 @@ exclude:
   - Gemfile.lock
   - vendor
   - assets/brand/gtez-mark/README.md
+  # Working files for the mark (masters, generator scripts, design rounds):
+  # kept in the repo, not published. The finished SVGs and PNGs still are.
+  - assets/brand/gtez-mark/source
+  - assets/brand/gtez-mark/process
 
