@@ -4,23 +4,34 @@ Guidance for Claude Code when working in this repository.
 
 ## What this is
 
-Jesse Houston's personal site and blog, live at **https://gtez.com**. A Jekyll static
-site hosted on GitHub Pages (repo: `GTez/gtez.github.io`). No JavaScript build step,
-no framework — just Markdown, Liquid layouts, and one hand-written stylesheet.
+Jesse Houston's personal site, live at **https://gtez.com**: a landing page, his
+career **Story**, and a **Press** kit. A Jekyll static site hosted on GitHub Pages
+(repo: `GTez/gtez.github.io`, public). No JavaScript build step, no framework — just
+Markdown, Liquid layouts, and one hand-written stylesheet.
+
+The current design (shipped November 2026) is built around the GTez brush mark. The
+approved mockups and the review history live on a Claude Design canvas:
+https://claude.ai/artifact/DfffM8Wy4KaNznzwKcY2dN. The live copy is now in
+`story.md` and `press.md`, so edit those, not the canvas.
 
 ## Layout of the repo
 
 ```
-_config.yml              Site config: title, URL, author, SEO defaults, GA id, plugins
-_layouts/default.html    Master template: <head> meta, JSON-LD, nav, footer
+_config.yml              Site config: title, URL, author, SEO defaults, GA id, plugins, exclude
+_layouts/default.html    Master template: <head> meta, theme script, JSON-LD, header, footer
 _layouts/post.html       Blog post wrapper (inherits default)
+_includes/mark.html      The GTez mark (GT + seal), theme-aware; use this, don't hand-roll it
+_includes/theme-toggle.html  Light/Dark button (header only)
 _includes/analytics.html GA4 snippet, production-only
-_posts/                  Blog posts, YYYY-MM-DD-slug.md
-index.md                 Home page (big "GET SHIT DONE" text, no nav)
-about.md                 Career page with inline <figure> images
-blog.md                  Post index, iterates site.posts
-assets/css/style.css     All styling (~500 lines, CSS custom properties at top)
-assets/images/           All images
+index.md                 Home: the mark, "Get Shit Done", one intro line, LinkedIn
+story.md                 /story/ — career chapters 01–06, Science World, closing line
+                         (redirect_from /about/, which used to be the career page)
+press.md                 /press/ — bios (short/medium/long), fact sheet, talks, images, contact
+blog.md, _posts/         The blog: still builds (and /feed.xml) but is unlinked on purpose
+assets/css/style.css     All styling, with theme tokens at the top
+assets/images/           Page images (photos, brush-stroke.png, washi.png paper tile)
+assets/brand/gtez-mark/  The mark: SVGs, png/, manifest.json, README.md. Its source/ and
+                         process/ folders are kept in the repo but excluded from the site
 robots.txt               Static, not Liquid-processed
 CNAME                    gtez.com — do not delete, GitHub Pages needs it
 .github/workflows/jekyll.yml  Build + deploy
@@ -74,6 +85,10 @@ from local output. To reproduce a production build exactly:
 
 ## Adding a blog post
 
+The blog is paused: `blog.md` and the one post still build, but nothing in the nav
+links to them. Jesse will decide later whether to restart it or remove it. If it
+restarts, add a nav link in `_layouts/default.html`.
+
 Create `_posts/YYYY-MM-DD-slug.md`. The date in the filename must not be in the
 future — Jekyll silently skips future-dated posts and the post will simply not appear.
 
@@ -92,7 +107,8 @@ categories: [announcements, personal]
 `description`, `keywords`, and `image` are optional but the site's SEO depends on
 them — include all three on new posts and pages. Without `description` the layout
 falls back to the post excerpt, then to `site.description`. Without `image` it falls
-back to `site.default_image` (`/assets/images/jesse-houston.jpg`).
+back to `site.default_image` (the square GTez mark PNG). Don't use
+`/assets/images/jesse-houston.jpg` on new pages: it's an outdated photo.
 
 Post URLs are `/blog/:year/:month/:day/:title/` (set twice in `_config.yml`, under
 both `permalink` and `collections.posts`).
@@ -110,7 +126,8 @@ layout, so there is no `<link rel="alternate">` discovery tag. `jekyll-sitemap`
 generates `/sitemap.xml`, which `robots.txt` points at.
 
 If you change the JSON-LD (`worksFor`, `alumniOf`, `jobTitle`), keep it consistent
-with the prose in `about.md`.
+with the prose in `story.md` and the fact sheet in `press.md`. There is no Twitter
+account any more: don't add Twitter links, `sameAs` or `twitter:creator`.
 
 `robots.txt` is static (no front matter, so no Liquid). It allows everything and
 points at the sitemap. It previously carried `Disallow: /assets/`, which blocked
@@ -119,18 +136,52 @@ removed, so don't reintroduce a blanket `/assets/` block.
 
 ## Styling
 
-Edit `assets/css/style.css` directly. Colors are CSS custom properties on `:root`:
+Edit `assets/css/style.css` directly. **Dark is the default for everyone**; light is
+the alternate. `<html data-theme="dark">` is set in the layout, a small script in
+`<head>` applies a saved choice before paint, and the header toggle stores it in
+localStorage (`gtez-theme`). Images that differ by theme come in pairs marked
+`.only-dark` / `.only-light`.
 
-```css
---bg-primary: #0f0f0f;   --bg-secondary: #1a1a1a;
---text-primary: #e8e8e8; --text-muted: #a0a0a0;
---goose-green: #8b9556;  --gold: #d4af37;
---border: #2a2a2a;
-```
+Tokens live on `:root[data-theme="dark"]` and `:root[data-theme="light"]`:
 
-Dark theme only, `.container` capped at 720px, breakpoints at 768px and 480px.
-The home page is deliberately chrome-free: `<body>` gets `page-home` when
-`page.url == '/'`, and `.page-home header { display: none }` hides the nav.
+| Token | Dark | Light |
+|---|---|---|
+| `--bg` | `#1f1e1d` (warm charcoal) | `#f4f0e6` + `washi.png` paper tile |
+| `--ink` / `--body` / `--muted` | `#ece9e1` / `#c9c4ba` / `#9d978d` | `#121010` / `#2a2520` / `#5a524a` |
+| `--rule` / `--numeral` | `#3a3734` / `#46423d` | `#d9d1bf` / `#cfc6b3` |
+| `--red` | `#e8534a` (cinnabar) | `#961c12` (seal red) |
+
+**One red per theme.** Every red element (seal, links, job titles, labels, the "06",
+nav underline) uses `--red`. Jesse chose cinnabar for dark after trying several; don't
+introduce another red or orange.
+
+Fonts (Google Fonts): Shippori Mincho 600/800 for display, Inter for body, IBM Plex
+Mono for labels. Breakpoints: 1000, 960 (home becomes a centred stack sized by
+viewport height), 768 (chapters stack), 600 and 480px. Pages must work at 390px wide
+with no horizontal scroll.
+
+## The GTez mark — brand rules
+
+- The mark is the brush **GT** with the red **EZ** seal on it. The seal sits on the
+  GT's 3:4 canvas at **left 54%, top 62%, width 15%**. Use `_includes/mark.html`.
+- The GT may appear alone (e.g. the faded watermark behind page headings). The seal
+  must **never** appear apart from the GT, except as a tiny end mark (the Story's
+  closing line, the Press footer).
+- Dark mode uses recoloured files (`*-dark.svg`, `gtez-gt-paper.svg`), not opacity.
+- To regenerate the PNGs and `manifest.json`, see `assets/brand/gtez-mark/README.md`
+  (`source/make_final.py`, `source/make_manifest.py`).
+
+## Writing on the site
+
+Story is first person, Press bios third person. The voice is plain, specific and
+Canadian in tone: facts stated rather than sold, "we" for the team's work, at most one
+light joke per chapter, and each chapter ends on a one-line lesson. Avoid PR words
+("pivotal", "renowned") and over-built, AI-sounding lines ("less a product and more
+a place"). Oxford commas throughout. Don't invent facts or figures: ask Jesse.
+
+Still open for a later session: a review of some Story/Press lines Claude drafted,
+new headshots (Press says "available on request"), publisher game art for Press,
+and what to do with the blog.
 
 ## Conventions
 
