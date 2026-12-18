@@ -5,7 +5,7 @@ permalink: /press/
 footer_seal: true
 description: Press kit for Jesse Houston, co-founder and CEO of Critical Path Games. Short, medium and long bios, a fact sheet, talk topics, downloadable images and press contact.
 keywords: Jesse Houston press kit, Jesse Houston bio, Critical Path Games, Phoenix Labs, game industry speaker, interview, headshot
-image: /assets/images/cpg-team.jpg
+image: /assets/images/critical-path-team.jpg
 ---
 
 <section class="hero hero--press">
@@ -150,8 +150,8 @@ image: /assets/images/cpg-team.jpg
       </figure>
     </div>
     <figure class="images-wide">
-      <img class="r-cpg" src="{{ '/assets/images/cpg-team.jpg' | relative_url }}" alt="The Critical Path Games team" loading="lazy">
-      <figcaption><span>The Critical Path Games team, Vancouver · Credit: Critical Path Games</span><a href="{{ '/assets/images/cpg-team.jpg' | relative_url }}" download>JPG ↓</a></figcaption>
+      <img class="r-team" src="{{ '/assets/images/critical-path-team.jpg' | relative_url }}" alt="The Critical Path Games team" loading="lazy">
+      <figcaption><span>The Critical Path Games team, Vancouver · Credit: Critical Path Games</span><a href="{{ '/assets/images/critical-path-team.jpg' | relative_url }}" download>JPG ↓</a></figcaption>
     </figure>
   </section>
 

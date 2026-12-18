@@ -333,11 +333,19 @@ button:focus-visible {
    Home
    ========================================================================== */
 
+/* Fill the space between header and footer so the page centres vertically */
+.page-home .site > main {
+    display: flex;
+    flex-direction: column;
+}
+
 .home-main {
+    flex: 1;
+    width: 100%;
     display: grid;
-    grid-template-columns: minmax(0, 540px) minmax(0, 460px);
+    grid-template-columns: minmax(0, 600px) minmax(0, 500px);
     grid-template-rows: auto auto;
-    column-gap: 64px;
+    column-gap: 40px;
     row-gap: 32px;
     align-content: center;
     justify-content: center;
@@ -348,14 +356,14 @@ button:focus-visible {
 }
 
 .home-mark {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 1 / span 2;
     width: 100%;
-    margin: -60px 0 -80px -20px;
+    margin: -60px 0 -80px;
 }
 
 .home-title {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 1;
     align-self: end;
     display: flex;
@@ -366,14 +374,15 @@ button:focus-visible {
 .home-title h1 {
     font-family: var(--serif);
     font-weight: 800;
-    font-size: 120px;
-    line-height: 0.92;
+    font-size: clamp(88px, 8.6vw, 124px);
+    line-height: 0.95;
     letter-spacing: -0.02em;
     color: var(--ink);
 }
 
 .home-title h1 span {
     display: block;
+    white-space: nowrap;
 }
 
 .brush {
@@ -389,10 +398,10 @@ button:focus-visible {
 }
 
 .home-intro {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 2;
     align-self: start;
-    max-width: 420px;
+    max-width: 480px;
     font-size: 18px;
     line-height: 1.6;
     color: var(--body);
@@ -408,16 +417,9 @@ button:focus-visible {
 
 /* Phone and small tablet: centred stack */
 @media (max-width: 960px) {
-    /* Fill the screen between header and footer and centre the stack as one
-       group, sized by the viewport's height as well as its width so the
+    /* Centre the stack as one group, sized by the viewport's height as well as its width so the
        whole thing fits on a phone without scrolling. */
-    .page-home .site > main {
-        display: flex;
-        flex-direction: column;
-    }
-
     .home-main {
-        flex: 1;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -457,7 +459,7 @@ button:focus-visible {
     }
 
     .home-title h1 {
-        font-size: clamp(44px, min(13vw, 7.5svh), 96px);
+        font-size: clamp(52px, min(16vw, 10svh), 112px);
         line-height: 0.95;
     }
 
@@ -752,9 +754,9 @@ button:focus-visible {
 }
 
 .r-12-5 { aspect-ratio: 12 / 5; }
-.r-16-8 { aspect-ratio: 16 / 8; }
-.r-4-3 { aspect-ratio: 4 / 3; }
-.r-cpg { aspect-ratio: 2000 / 875; }
+.r-16-9 { aspect-ratio: 16 / 9; }
+.r-e3 { aspect-ratio: 1974 / 1050; }
+.r-team { aspect-ratio: 1456 / 830; }
 .r-lake { aspect-ratio: 2000 / 830; }
 
 figcaption,
