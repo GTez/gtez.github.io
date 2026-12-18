@@ -2,6 +2,9 @@
 layout: default
 title: Press kit
 permalink: /press/
+# Hidden for now: not built or published. Delete this line and restore the links
+# (menu, Story and Bio buttons) to bring the press kit back.
+published: false
 footer_seal: true
 description: Press kit for Jesse Houston, co-founder and CEO of Critical Path Games. Short, medium and long bios, a fact sheet, talk topics, downloadable images and press contact.
 keywords: Jesse Houston press kit, Jesse Houston bio, Critical Path Games, Phoenix Labs, game industry speaker, interview, headshot

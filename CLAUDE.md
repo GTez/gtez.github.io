@@ -24,9 +24,12 @@ _includes/mark.html      The GTez mark (GT + seal), theme-aware; use this, don't
 _includes/theme-toggle.html  Light/Dark button (header only)
 _includes/analytics.html GA4 snippet, production-only
 index.md                 Home: "A Bias To Action", the mark, one intro line, LinkedIn
+bio.md                   /bio/ — one-page professional bio around the headshot, for partners,
+                         investors, press and publishers (first person, facts from Press/Story)
 story.md                 /story/ — career chapters 01–06, Science World, closing line
                          (redirect_from /about/, which used to be the career page)
-press.md                 /press/ — bios (short/medium/long), fact sheet, talks, images, contact
+press.md                 /press/ — HIDDEN (published: false, no links to it): bios, fact sheet,
+                         talks, images, contact. Kept so it is easy to bring back
 blog.md, _posts/         The blog: still builds (and /feed.xml) but is unlinked on purpose
 assets/css/style.css     All styling, with theme tokens at the top
 assets/images/           Page images (photos, brush-stroke.png, washi.png paper tile)

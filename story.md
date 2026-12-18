@@ -215,7 +215,7 @@ image: /assets/images/critical-path-team.jpg
 <section class="wrap closing">
   <p class="closing-line">I want to bring people joy by building fantastic teams who make deep multiplayer games that bring people together around the world.<img class="end-mark only-dark" src="{{ '/assets/brand/gtez-mark/gtez-seal-worn-dark.svg' | relative_url }}" alt="" aria-hidden="true" width="44" height="44"><img class="end-mark only-light" src="{{ '/assets/brand/gtez-mark/gtez-seal-worn.svg' | relative_url }}" alt="" aria-hidden="true" width="44" height="44"></p>
   <nav class="cta-row" aria-label="Continue">
-    <a class="btn" href="{{ '/press/' | relative_url }}">Press kit →</a>
+    <a class="btn" href="{{ '/bio/' | relative_url }}">Read the bio →</a>
     <a class="btn btn--outline" href="https://critpath.com/">Critical Path Games ↗</a>
   </nav>
 </section>
