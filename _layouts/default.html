@@ -144,8 +144,8 @@
             {% endif %}
             <div class="header-tools">
                 <nav class="nav" aria-label="Primary">
+                    <a href="{{ '/bio/' | relative_url }}"{% if page.url == '/bio/' %} aria-current="page"{% endif %}>Bio</a>
                     <a href="{{ '/story/' | relative_url }}"{% if page.url == '/story/' %} aria-current="page"{% endif %}>Story</a>
-                    <a href="{{ '/press/' | relative_url }}"{% if page.url == '/press/' %} aria-current="page"{% endif %}>Press</a>
                 </nav>
                 {% include theme-toggle.html %}
             </div>
