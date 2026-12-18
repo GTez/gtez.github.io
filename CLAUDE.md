@@ -23,7 +23,7 @@ _layouts/post.html       Blog post wrapper (inherits default)
 _includes/mark.html      The GTez mark (GT + seal), theme-aware; use this, don't hand-roll it
 _includes/theme-toggle.html  Light/Dark button (header only)
 _includes/analytics.html GA4 snippet, production-only
-index.md                 Home: the mark, "Get Shit Done", one intro line, LinkedIn
+index.md                 Home: "A Bias To Action", the mark, one intro line, LinkedIn
 story.md                 /story/ — career chapters 01–06, Science World, closing line
                          (redirect_from /about/, which used to be the career page)
 press.md                 /press/ — bios (short/medium/long), fact sheet, talks, images, contact

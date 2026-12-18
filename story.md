@@ -5,7 +5,7 @@ permalink: /story/
 redirect_from: /about/
 description: Jesse Houston's story. From FIFA tester to co-founder of two studios, 25 years of making multiplayer games at EA, Ubisoft, BioWare, Riot Games, Phoenix Labs and Critical Path Games.
 keywords: Jesse Houston, Critical Path Games, Phoenix Labs, BioWare, Mass Effect, Riot Games, League of Legends, Dauntless, Fae Farm, game industry CEO, video game producer
-image: /assets/images/cpg-team.jpg
+image: /assets/images/critical-path-team.jpg
 ---
 
 <section class="hero hero--story">
@@ -76,7 +76,7 @@ image: /assets/images/cpg-team.jpg
       <p class="pull">BioWare taught me what real quality takes, and that a tight-knit team can deliver more of it than anyone expects.</p>
     </div>
     <figure class="chapter-figure">
-      <img class="r-16-8" src="{{ '/assets/images/mass-effect.png' | relative_url }}" alt="Mass Effect 3 at the Microsoft E3 press conference, 2011" loading="lazy">
+      <img class="r-e3" src="{{ '/assets/images/mass-effect-e3.webp' | relative_url }}" alt="Mass Effect 3 at the Microsoft E3 press conference, 2011" loading="lazy">
       <figcaption>Mass Effect 3 at the Microsoft E3 press conference, 2011</figcaption>
     </figure>
   </article>
@@ -97,7 +97,7 @@ image: /assets/images/cpg-team.jpg
       <p class="pull">Riot taught me to be player-focused. A game millions of people love has to be as much theirs as it is ours.</p>
     </div>
     <figure class="chapter-figure">
-      <img class="r-16-8" src="{{ '/assets/images/league-esports.png' | relative_url }}" alt="League of Legends 2013 World Championship" loading="lazy">
+      <img class="r-16-9" src="{{ '/assets/images/league-worlds-2013.webp' | relative_url }}" alt="League of Legends 2013 World Championship" loading="lazy">
       <figcaption>League of Legends 2013 World Championship</figcaption>
     </figure>
   </article>
@@ -121,7 +121,7 @@ image: /assets/images/cpg-team.jpg
       <p>We published both games ourselves, and it taught me how much of a game's success comes down to finding new ways to reach players.</p>
     </div>
     <figure class="chapter-figure">
-      <img class="r-16-8" src="{{ '/assets/images/dauntless.jpg' | relative_url }}" alt="Dauntless" loading="lazy">
+      <img class="r-16-9" src="{{ '/assets/images/dauntless-pangar.webp' | relative_url }}" alt="Dauntless key art: four Slayers take on a Behemoth together in the snow" loading="lazy">
       <figcaption>Dauntless, Phoenix Labs' first game</figcaption>
     </figure>
     <ul class="stats">
@@ -144,11 +144,11 @@ image: /assets/images/cpg-team.jpg
     </ul>
     <div class="figure-pair">
       <figure>
-        <img class="r-4-3" src="{{ '/assets/images/phoenix-labs-years.png' | relative_url }}" alt="The Phoenix Labs team over the years" loading="lazy">
+        <img class="r-16-9" src="{{ '/assets/images/phoenix-labs-team-years.webp' | relative_url }}" alt="The Phoenix Labs team over the years" loading="lazy">
         <figcaption>Phoenix Labs over the years</figcaption>
       </figure>
       <figure>
-        <img class="r-4-3" src="{{ '/assets/images/fae-farm.png' | relative_url }}" alt="Playing together in Fae Farm" loading="lazy">
+        <img class="r-16-9" src="{{ '/assets/images/fae-farm-village.webp' | relative_url }}" alt="Playing together in Fae Farm" loading="lazy">
         <figcaption>Fae Farm, 2023</figcaption>
       </figure>
     </div>
@@ -189,7 +189,7 @@ image: /assets/images/cpg-team.jpg
       <a class="mono-link" href="https://critpath.com/">critpath.com →</a>
     </div>
     <figure class="chapter-figure">
-      <img class="r-cpg" src="{{ '/assets/images/cpg-team.jpg' | relative_url }}" alt="The Critical Path Games team, thirteen people, in the studio" loading="lazy">
+      <img class="r-team" src="{{ '/assets/images/critical-path-team.jpg' | relative_url }}" alt="The Critical Path Games team, thirteen people, in the studio" loading="lazy">
       <figcaption>The Critical Path Games team</figcaption>
     </figure>
   </article>

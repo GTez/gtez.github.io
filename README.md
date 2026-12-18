@@ -1,4 +1,4 @@
-# Getting Shit Done - Personal Website
+# Jesse Houston - Personal Website
 
 This is the source code for Jesse Houston's personal website, hosted at [gtez.com](http://gtez.com).
 
@@ -129,7 +129,7 @@ You can check the build status in your repository's "Actions" tab on GitHub.
 
 ### Update the Home Page
 
-The home page shows the big "GET SHIT DONE" text and two links. To change it:
+The home page shows the big "A Bias To Action" text and two links. To change it:
 
 1. Edit `index.md`
 2. Commit and push
